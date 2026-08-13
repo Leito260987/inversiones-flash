@@ -1,0 +1,28 @@
+# ===== Backend (Maven) =====
+backend/target/
+*.class
+
+# ===== Frontend (Angular) =====
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+
+# ===== Entorno y secretos =====
+.env
+*.local
+application-local.yml
+
+# ===== Registros y temporales =====
+*.log
+verificacion.log
+
+# ===== Editores =====
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== Archivos apartados (limpieza) =====
+residual/

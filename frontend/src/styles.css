@@ -1,0 +1,94 @@
+/* =====================================================================
+   Inversiones Flash - estilos globales
+   RNF5 / RNF9 - jerarquia visual consistente y estados de color
+   RNF10 - todo se apoya en el grid responsive de Bootstrap 5
+   ===================================================================== */
+
+:root {
+  --if-primario: #154379;
+  --if-primario-oscuro: #0e2f55;
+  --if-acento: #f0a500;
+  --if-fondo: #f4f6f9;
+  --if-texto: #2c3444;
+  --if-borde: #dfe3ea;
+
+  /* Estados de negocio: mismo color en toda la aplicacion */
+  --if-vigente: #0d9488;
+  --if-mora: #dc2626;
+  --if-pendiente: #d97706;
+  --if-cancelado: #64748b;
+}
+
+body {
+  background-color: var(--if-fondo);
+  color: var(--if-texto);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+}
+
+/* ---------- Utilidades de marca ---------- */
+.text-marca      { color: var(--if-primario) !important; }
+.bg-marca        { background-color: var(--if-primario) !important; }
+.btn-marca       { background-color: var(--if-primario); border-color: var(--if-primario); color: #fff; }
+.btn-marca:hover { background-color: var(--if-primario-oscuro); border-color: var(--if-primario-oscuro); color: #fff; }
+.btn-marca:focus { box-shadow: 0 0 0 .25rem rgba(21, 67, 121, .25); }
+
+/* ---------- Tarjetas ---------- */
+.card {
+  border: 1px solid var(--if-borde);
+  border-radius: .5rem;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+}
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid var(--if-borde);
+  font-weight: 600;
+  color: var(--if-primario);
+}
+
+/* ---------- Estados de negocio (RNF9) ---------- */
+.estado-vigente, .estado-activo, .estado-pagada, .estado-custodia,
+.estado-cancelado, .estado-pendiente, .estado-vencida, .estado-insoluto,
+.estado-inactivo, .estado-vinculada, .estado-devuelta, .estado-rematada {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .25rem .6rem;
+  border-radius: 1rem;
+  display: inline-block;
+  letter-spacing: .02em;
+}
+.estado-vigente, .estado-activo, .estado-pagada, .estado-custodia {
+  background-color: #d1fae5; color: #065f46;
+}
+.estado-pendiente, .estado-vinculada {
+  background-color: #fef3c7; color: #92400e;
+}
+.estado-vencida, .estado-insoluto, .estado-rematada {
+  background-color: #fee2e2; color: #991b1b;
+}
+.estado-cancelado, .estado-inactivo, .estado-devuelta {
+  background-color: #e2e8f0; color: #475569;
+}
+
+/* ---------- Formularios ---------- */
+.form-label { font-weight: 500; font-size: .875rem; margin-bottom: .25rem; }
+.obligatorio::after { content: ' *'; color: #dc2626; }
+.invalid-feedback { display: block; font-size: .8rem; }
+
+/* ---------- Tablas ---------- */
+.table > thead {
+  background-color: #f8fafc;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #64748b;
+}
+.table > tbody > tr:hover { background-color: #f8fafc; }
+.table td { vertical-align: middle; }
+
+/* ---------- Accesibilidad ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

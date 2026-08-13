@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+  # RNF8 - En produccion el trafico va exclusivamente sobre HTTPS/TLS 1.3.
+  # Descomentar tras generar el keystore:
+  # ssl:
+  #   enabled: true
+  #   key-store: classpath:keystore.p12
+  #   key-store-type: PKCS12
+  #   key-store-password: ${SSL_KEYSTORE_PASSWORD}
+  #   enabled-protocols: TLSv1.3
+
+spring:
+  application:
+    name: inversiones-flash-api
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/inversiones_flash?useSSL=false&serverTimezone=America/Lima&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: ${DB_USER:flash_app}
+    password: ${DB_PASSWORD:CambiarEnProduccion#2026}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+      connection-timeout: 20000
+
+  jpa:
+    # El DDL lo controla 01_schema.sql (triggers, CHECK e indices que JPA no genera).
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: America/Lima
+    show-sql: false
+
+  jackson:
+    time-zone: America/Lima
+    default-property-inclusion: non_null
+
+# Configuracion propia de la aplicacion
+app:
+  jwt:
+    # Clave HS256 de 256 bits como minimo. SOBRESCRIBIR con la variable JWT_SECRET.
+    secret: ${JWT_SECRET:Y2FtYmlhci1lc3RhLWNsYXZlLWVuLXByb2R1Y2Npb24tMjAyNi1mbGFzaA==}
+    expiration-minutes: 60      # RNF1 - token de vida corta
+    issuer: inversiones-flash
+  cors:
+    allowed-origins: http://localhost:4200
+  mora:
+    # RF6 - Tasa de mora diaria sobre el saldo de la cuota vencida (% por dia)
+    tasa-diaria: 0.10
+    dias-gracia: 3
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.inversionesflash.api: INFO
+    org.hibernate.SQL: WARN
